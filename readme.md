@@ -3,6 +3,7 @@
 A content-based recommender that suggests 5 movies with plot descriptions similar to the one you pick.
 
 **Live app:** https://movie-recommendation-system-gk0s.onrender.com
+![App screenshot](screenshot.png)
 
 ## How it works
 
