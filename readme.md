@@ -1,74 +1,44 @@
 # Movie Recommendation System
 
-## Assignment 20
+A content-based recommender that suggests 5 movies with plot descriptions similar to the one you pick.
 
-This project is a simple content-based movie recommendation system.
+**Live app:** https://movie-recommendation-system-gk0s.onrender.com
 
-It recommends movies that are similar to the movie selected by the user. The movie overview is used to find similar movies.
+## How it works
 
-## Dataset
+1. Movie overviews are cleaned (lowercase, punctuation and common stopwords removed).
+2. TF-IDF turns each overview into a vector (up to 3,000 features, single words and word pairs).
+3. Cosine similarity finds the movies closest to the selected one.
+4. A Streamlit interface shows the top 5 matches.
 
-Dataset: TMDB 5000 Movie Dataset
+## Tech stack
 
-Source: Kaggle
+Python, Pandas, scikit-learn, Streamlit, Render
 
-Kaggle Link:
-https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata
-
-Important columns used:
-
-- `title` - Movie name
-- `overview` - Movie description used for recommendation
-
-## Technologies Used
-
-- Python
-- Pandas
-- Scikit-learn
-- Streamlit
-- Git
-- GitHub
-- Render
-
-## Tasks Completed
-
-### Task 1 - Load and Understand Dataset
-The dataset is loaded using Pandas. Dataset shape, column names, first five rows and missing values are checked.
-
-### Task 2 - Text Preprocessing
-The movie overview is cleaned by:
-
-- Converting text to lowercase
-- Removing special characters
-- Removing some common stopwords
-- Handling missing values
-
-The cleaned text is stored in the `clean_text` column.
-
-### Task 3 - TF-IDF Vectorization
-TF-IDF is used to convert the movie descriptions into numerical vectors.
-
-### Task 4 - Similarity Computation
-Cosine similarity is used to find the similarity between movies.
-
-### Task 5 - Recommendation Function
-A recommendation function is created to find the top 5 movies similar to the selected movie.
-
-### Task 6 - Streamlit Interface
-A simple Streamlit interface is created where the user can select a movie and get recommendations.
-
-### Task 7 - Git and GitHub
-The project is uploaded to a GitHub repository using Git.
-
-### Task 8 - Render Deployment
-The Streamlit application is deployed using Render by connecting it with GitHub.
-
-### Task 9 - Final Validation
-The deployed application is tested to check whether the movie selection and recommendations are working correctly.
-
-## How to Run the Project
-
-First install the required libraries:
+## Run locally
 
 ```bash
 pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Project files
+
+| File | Purpose |
+|---|---|
+| `app.py` | Streamlit app |
+| `clean_movies.csv` | Preprocessed data used by the app |
+| `tmdb_5000_movies.csv` | Original dataset |
+| `task1.py` to `task5.py` | Step-by-step development scripts |
+
+## Dataset
+
+[TMDB 5000 Movie Dataset](https://www.kaggle.com/datasets/tmdb/tmdb-movie-metadata) from Kaggle.
+
+## Limitations
+
+Recommendations use only the plot overview, not genre, cast or ratings.
+
+---
+
+Built as part of Tutedude's Generative AI course.
