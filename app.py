@@ -4,20 +4,16 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 
-# Load dataset
-data = pd.read_csv("clean_movies.csv")
+@st.cache_resource
+def load_model():
+    data = pd.read_csv("clean_movies.csv")
+    data["clean_text"] = data["clean_text"].fillna("")
+    vectorizer = TfidfVectorizer(max_features=3000, ngram_range=(1, 2))
+    tfidf_matrix = vectorizer.fit_transform(data["clean_text"])
+    return data, cosine_similarity(tfidf_matrix)
 
-# Create TF-IDF
-vectorizer = TfidfVectorizer(
-    max_features=3000,
-    ngram_range=(1, 2)
-)
 
-data["clean_text"] = data["clean_text"].fillna("")
-tfidf_matrix = vectorizer.fit_transform(data["clean_text"])
-
-# Calculate similarity
-similarity_matrix = cosine_similarity(tfidf_matrix)
+data, similarity_matrix = load_model()
 
 
 # Recommendation function
